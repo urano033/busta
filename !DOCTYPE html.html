@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Per te ❤️ </title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700;900&family=Lora:ital@0;1&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===================== RESET & BASE ===================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Lora', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ===================== CONTAINER PRINCIPALE ===================== */
+        .valentine-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ===================== BUSTA ===================== */
+        .envelope {
+            position: relative;
+            width: 340px;
+            height: 240px;
+            cursor: pointer;
+            z-index: 100;
+            filter: drop-shadow(0 15px 40px rgba(0, 0, 0, 0.25));
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .envelope:hover {
+            transform: translateY(-8px) scale(1.02);
+            filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.35));
+        }
+
+        /* Corpo principale della busta - ESTESO PER COPRIRE IL GAP */
+        .envelope-body {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(135deg, #fff8f5 0%, #ffe8e0 100%);
+            border-radius: 0 0 12px 12px;
+            border: 2.5px solid #d4a5a5;
+            border-top: none;
+            box-shadow: 
+                inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                0 8px 16px rgba(0, 0, 0, 0.1);
+            transform-origin: bottom center;
+            z-index: 50;
+        }
+
+        /* Ombra inferiore corpo */
+        .envelope-body::before {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, 
+                rgba(200, 150, 150, 0.3),
+                rgba(200, 150, 150, 0.15) 50%,
+                rgba(200, 150, 150, 0.3));
+            border-radius: 0 0 12px 12px;
+        }
+
+        /* Linee orizzontali decorative nel corpo */
+        .envelope-body::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            height: 1px;
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(212, 165, 165, 0.3) 0px,
+                rgba(212, 165, 165, 0.3) 8px,
+                transparent 8px,
+                transparent 12px
+            );
+        }
+
+        /* Parte superiore busta (flap) - MODIFICATO PER EVITARE GAP */
+        .envelope-flap-container {
+            position: absolute;
+            top: -2px;
+            left: 0;
+            width: 100%;
+            height: 175px;
+            perspective: 1200px;
+            transform-origin: top center;
+            z-index: 60;
+        }
+
+        /* Flap esterno (davanti) */
+        .envelope-flap {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffb3c1 0%, #ff9eb5 50%, #ff8fab 100%);
+            border-radius: 12px 12px 0 0;
+            border: 2.5px solid #d4a5a5;
+            border-bottom: 3px solid #d4a5a5;
+            box-shadow: 
+                inset 0 1px 0 rgba(255, 255, 255, 0.6),
+                0 8px 20px rgba(0, 0, 0, 0.15);
+            transform-origin: top center;
+            transition: transform 0.4s ease;
+        }
+
+        /* Linea di piegatura flap */
+        .envelope-flap::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.4) 20%,
+                rgba(255, 255, 255, 0.4) 80%,
+                transparent);
+            border-radius: 12px 12px 0 0;
+        }
+
+        /* Ombra superiore flap */
+        .envelope-flap::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.08), transparent);
+            border-radius: 12px 12px 0 0;
+        }
+
+        /* Dettaglio piegatura al centro flap */
+        .flap-fold {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 85px;
+            background: linear-gradient(180deg, 
+                rgba(200, 80, 120, 0.2),
+                rgba(200, 80, 120, 0.05));
+            opacity: 0.5;
+        }
+
+        /* Triangoli laterali flap (effetto 3D) */
+        .flap-side-left,
+        .flap-side-right {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            opacity: 0.15;
+        }
+
+        .flap-side-left {
+            left: 0;
+            border-width: 85px 0 0 170px;
+            border-color: transparent transparent transparent rgba(0, 0, 0, 0.3);
+        }
+
+        .flap-side-right {
+            right: 0;
+            border-width: 85px 170px 0 0;
+            border-color: transparent rgba(0, 0, 0, 0.3) transparent transparent;
+        }
+
+        /* ===================== SIGILLO CUORE ===================== */
+        .heart-seal {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 110;
+            cursor: pointer;
+        }
+
+        /* SVG del cuore con effetti */
+        .heart-seal svg {
+            width: 70px;
+            height: 70px;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25));
+            transition: filter 0.3s ease;
+        }
+
+        .heart-seal:hover svg {
+            filter: drop-shadow(0 6px 18px rgba(209, 81, 125, 0.4));
+        }
+
+        .heart-seal-pulse {
+            animation: heartPulse 1.8s cubic-bezier(0.36, 0, 0.66, 1) infinite;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.18);
+            }
+        }
+
+        /* Effetto glow cuore */
+        .heart-seal::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85px;
+            height: 85px;
+            background: radial-gradient(circle, rgba(209, 81, 125, 0.15), transparent);
+            border-radius: 50%;
+            animation: heartGlow 1.8s ease-in-out infinite;
+        }
+
+        @keyframes heartGlow {
+            0%, 100% {
+                box-shadow: 0 0 0 0px rgba(209, 81, 125, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(209, 81, 125, 0);
+            }
+        }
+
+        /* ===================== DECORAZIONI BUSTA ===================== */
+        /* Francobollo decorativo */
+        .stamp {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            width: 50px;
+            height: 60px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            border: 2px dashed #daa520;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transform: rotate(-15deg);
+            z-index: 105;
+        }
+
+        /* Effetto piegatura francobollo */
+        .stamp::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 3px,
+                rgba(255, 255, 255, 0.1) 3px,
+                rgba(255, 255, 255, 0.1) 6px
+            );
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        /* Linee della busta (effetto di piegatura) */
+        .envelope-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgba(212, 165, 165, 0.2), transparent);
+            pointer-events: none;
+            z-index: 52;
+        }
+
+        .line-horizontal-1 {
+            width: 100%;
+            height: 1px;
+            top: 85px;
+            left: 0;
+        }
+
+        .line-horizontal-2 {
+            width: 100%;
+            height: 1px;
+            top: 160px;
+            left: 0;
+        }
+
+        .line-vertical {
+            width: 1px;
+            height: 100%;
+            top: 0;
+            left: 50%;
+        }
+
+        /* Etichetta indirizzo */
+        .address-label {
+            position: absolute;
+            bottom: 35px;
+            left: 20px;
+            right: 70px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            color: #b88a8a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.7;
+            z-index: 103;
+        }
+
+        /* ===================== LETTERA ===================== */
+        .letter {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: min(90vw, 580px);
+            max-height: 85vh;
+            background: linear-gradient(to bottom, #fffef5 0%, #faf8f5 100%);
+            padding: 50px 45px;
+            border-radius: 12px;
+            box-shadow: 
+                0 30px 100px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.3);
+            border: 2px solid #d4af9d;
+            overflow-y: auto;
+            overflow-x: hidden;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* Decorazione angoli */
+        .letter::before,
+        .letter::after {
+            content: '✦';
+            position: absolute;
+            color: #d1517d;
+            opacity: 0.3;
+            font-size: 24px;
+        }
+
+        .letter::before {
+            top: 12px;
+            left: 20px;
+        }
+
+        .letter::after {
+            bottom: 12px;
+            right: 20px;
+        }
+
+        /* Scrollbar styling */
+        .letter::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .letter::-webkit-scrollbar-track {
+            background: linear-gradient(to bottom, #fff, #faf8f5);
+            border-radius: 10px;
+        }
+
+        .letter::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #ff9ec7, #d1517d);
+            border-radius: 10px;
+            box-shadow: 0 0 6px rgba(209, 81, 125, 0.3);
+        }
+
+        .letter::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #ff7db8, #c94569);
+        }
+
+        .letter.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ===== TITOLO LETTERA ===== */
+        .letter-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 52px;
+            color: #d1517d;
+            text-align: center;
+            margin-bottom: 10px;
+            line-height: 1.2;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(209, 81, 125, 0.1);
+        }
+
+        /* Separatore sotto titolo */
+        .letter-divider {
+            text-align: center;
+            color: #d1517d;
+            opacity: 0.4;
+            margin: 12px 0 28px 0;
+            font-size: 20px;
+            letter-spacing: 8px;
+        }
+
+        /* ===== CONTENUTO LETTERA ===== */
+        .letter-content {
+            margin-bottom: 25px;
+        }
+
+        /* Paragrafo lettera */
+        .letter-text {
+            font-family: 'Lora', serif;
+            font-size: 17px;
+            color: #4a4a4a;
+            line-height: 1.95;
+            margin-bottom: 22px;
+            text-align: justify;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .letter-text:first-letter {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #d1517d;
+        }
+
+        /* Primo paragrafo con drop cap style */
+        .letter-text:first-child::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            font-weight: 900;
+            color: #d1517d;
+            float: left;
+            line-height: 0.8;
+            margin-right: 5px;
+            margin-top: 2px;
+        }
+
+        /* ===== FIRMA LETTERA ===== */
+        .letter-signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 28px;
+            color: #d1517d;
+            margin-top: 40px;
+            text-align: center;
+            line-height: 1.8;
+            opacity: 0;
+            font-weight: 400;
+            text-shadow: 1px 1px 2px rgba(209, 81, 125, 0.1);
+        }
+
+        /* ===== ANIMAZIONI TESTO ===== */
+        .fade-in-text {
+            opacity: 0;
+        }
+
+        /* Effetto pagina vintage */
+        .letter-page-texture::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(212, 175, 157, 0.03) 2px,
+                    rgba(212, 175, 157, 0.03) 4px
+                );
+            pointer-events: none;
+            border-radius: 12px;
+        }
+
+        /* ===================== CUORI FLUTTUANTI ===================== */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 28px;
+            z-index: 10;
+            opacity: 1;
+            filter: drop-shadow(0 2px 4px rgba(209, 81, 125, 0.3));
+        }
+
+        /* ===================== OVERLAY DI CHIUSURA ===================== */
+        .letter-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.6) 100%);
+            z-index: 150;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+
+        .letter-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ===== PULSANTE CHIUDI ===== */
+        .close-letter-hint {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            color: #d1517d;
+            opacity: 0.5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===================== RESPONSIVE ===================== */
+        @media (max-width: 768px) {
+            .envelope {
+                width: 300px;
+                height: 210px;
+            }
+
+            .envelope-body {
+                height: 135px;
+            }
+
+            .envelope-flap-container {
+                height: 150px;
+                top: -2px;
+            }
+
+            .heart-seal svg {
+                width: 60px;
+                height: 60px;
+            }
+
+            .heart-seal::before {
+                width: 75px;
+                height: 75px;
+            }
+
+            .stamp {
+                width: 45px;
+                height: 55px;
+                top: 15px;
+                right: 18px;
+                font-size: 24px;
+            }
+
+            .address-label {
+                bottom: 30px;
+                left: 18px;
+                right: 65px;
+                font-size: 8px;
+            }
+
+            .letter {
+                width: min(95vw, 420px);
+                max-height: 80vh;
+                padding: 35px 25px;
+            }
+
+            .letter-title {
+                font-size: 38px;
+            }
+
+            .letter-text {
+                font-size: 15px;
+                line-height: 1.85;
+            }
+
+            .letter-signature {
+                font-size: 22px;
+            }
+
+            .close-letter-hint {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .envelope {
+                width: 260px;
+                height: 185px;
+            }
+
+            .envelope-body {
+                height: 115px;
+            }
+
+            .envelope-flap-container {
+                height: 130px;
+                top: -2px;
+            }
+
+            .heart-seal svg {
+                width: 52px;
+                height: 52px;
+            }
+
+            .stamp {
+                width: 40px;
+                height: 50px;
+                top: 12px;
+                right: 15px;
+                font-size: 20px;
+            }
+
+            .letter {
+                width: min(96vw, 320px);
+                padding: 25px 18px;
+            }
+
+            .letter-title {
+                font-size: 32px;
+            }
+
+            .letter-text {
+                font-size: 14px;
+                line-height: 1.75;
+                margin-bottom: 16px;
+            }
+
+            .letter-signature {
+                font-size: 18px;
+                margin-top: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="valentine-container">
+    <!-- BUSTA REDESIGNED -->
+    <div class="envelope" id="envelope">
+        <!-- Corpo della busta -->
+        <div class="envelope-body"></div>
+
+        <!-- Flap che si apre (rotante) -->
+        <div class="envelope-flap-container" id="flapContainer">
+            <div class="envelope-flap" id="envelopeFlap">
+                <div class="flap-fold"></div>
+                <div class="flap-side-left"></div>
+                <div class="flap-side-right"></div>
+            </div>
+        </div>
+
+        <!-- Linee decorative -->
+        <div class="envelope-line line-horizontal-1"></div>
+        <div class="envelope-line line-horizontal-2"></div>
+        <div class="envelope-line line-vertical"></div>
+
+        <!-- Francobollo -->
+        <div class="stamp">💌</div>
+
+        <!-- Etichetta indirizzo -->
+        <div class="address-label">
+            Per il mio ❤️<br>
+        </div>
+
+        <!-- SIGILLO CUORE -->
+        <div class="heart-seal" id="heartSeal">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ff6b9d;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#d1517d;stop-opacity:1" />
+                    </linearGradient>
+                    <filter id="heartShadow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.4"/>
+                    </filter>
+                </defs>
+                <path d="M50,85 C20,70 5,55 5,40 C5,25 15,15 25,15 C35,15 45,25 50,35 C55,25 65,15 75,15 C85,15 95,25 95,40 C95,55 80,70 50,85 Z" 
+                      fill="url(#heartGradient)" stroke="#c94569" stroke-width="1.5" filter="url(#heartShadow)"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- LETTERA -->
+    <div class="letter-overlay" id="letterOverlay"></div>
+    <div class="letter letter-page-texture" id="letter">
+        <div class="letter-title" id="letterTitle">Per te ❤️</div>
+        <div class="letter-divider">✦ ✦ ✦</div>
+        <div class="letter-content" id="letterContent"></div>
+        <div class="letter-signature" id="letterSignature"></div>
+        <div class="close-letter-hint">Clicca fuori per chiudere</div>
+    </div>
+</div>
+
+<!-- SCRIPT GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<script>
+    /* ===================== CONFIGURAZIONE ===================== */
+    const CONFIG = {
+        // Busta
+        envelope: {
+            enabled: true,
+            openType: 'flip', // 'flip', 'slide', 'fade'
+            openDuration: 0.8,
+        },
+
+        // Sigillo a cuore
+        heartSeal: {
+            enabled: true,
+            pulse: true,
+            pulseIntensity: 1.5,
+        },
+
+        // Lettera
+        letter: {
+            enabled: true,
+            transformType: 'grow', // 'grow', 'zoom', 'unfold'
+            transformDuration: 0.8,
+            textAppearance: 'fade', // 'fade', 'handwrite'
+            textDelay: 0.5,
+            textDuration: 1.2,
+        },
+
+        // Cuori fluttuanti
+        floatingHearts: {
+            enabled: true,
+            count: 20,
+            duration: 4.5,
+            delay: 0.2,
+            continuous: true,
+        },
+
+        // Testo della lettera
+        text: {
+            title: 'Per te ❤️',
+            body: [
+                'E difficile trovare delle parole per esprimere ciò che voglio dire, non so neanche da dove iniziare, forse potrei partire elencando le tue qualità ma uscirebbe fuori una lista più lunga di quella di Babbo Natale',
+                'Solitamente parlo molto, ma in questo momento mi è difficile esprime quanto vali per me.',
+                'L\'unica cosa che posso dirti è grazie per esistere, grazie per esserci, grazie per tutto. Perché non c\'è cosa più bella che potesse capitarmi',
+                'Un giorno ero con un mio amico e mi chiese: "Qual\'è il tuo posto preferito?" ed io ispirato da una cosa che lessi gli risposi: "Ho delle persone preferite che rendono ogni luogo il mio preferito" bene, io voglio dire che con te ogni luogo è il mio preferito, perché basti tu a rendermi felice.',
+                'Voglio concludere con alcune citazioni:\n"Se per baciarti dovessi poi andare all\'inferno, lo farei. Così potrò poi vantarmi con i diavoli di aver visto il paradiso senza mai entrarci." (William Shakespeare)\n\n"Non riesco a dire come ogni volta che metto le mie braccia intorno a te, io mi sento a casa." (Ernest Hemingway)\n\n"Dubita che le stelle siano fuoco, dubita che il sole si muova, dubita che la verità sia mentitrice, ma non dubitare mai del mio amore." (William Shakespeare)'
+            ],
+            signature: '<br>Buon San Valentino 💌<br>',
+        },
+    };
+
+    /* ===================== STATO GLOBALE ===================== */
+    let isEnvelopeOpen = false;
+    let heartsAnimationRunning = false;
+
+    /* ===================== FUNZIONI PRINCIPALI ===================== */
+
+    // Inizializzazione
+    function init() {
+        console.log('🎀 San Valentino Interattivo - Inizializzazione');
+
+        const envelope = document.getElementById('envelope');
+        const heartSeal = document.getElementById('heartSeal');
+        const letter = document.getElementById('letter');
+        const letterOverlay = document.getElementById('letterOverlay');
+
+        // Nascondi elementi non configurati
+        if (!CONFIG.envelope.enabled) envelope.style.display = 'none';
+        if (!CONFIG.heartSeal.enabled) heartSeal.style.display = 'none';
+        if (!CONFIG.letter.enabled) letter.style.display = 'none';
+
+        // Aggiungi pulsazione cuore
+        if (CONFIG.heartSeal.enabled && CONFIG.heartSeal.pulse) {
+            heartSeal.classList.add('heart-seal-pulse');
+        }
+
+        // Popola il testo della lettera
+        if (CONFIG.letter.enabled) {
+            populateLetter();
+        }
+
+        // Aggiungi event listener
+        if (CONFIG.envelope.enabled) {
+            envelope.addEventListener('click', openEnvelope);
+        }
+
+        // Chiudi lettera cliccando su overlay
+        letterOverlay.addEventListener('click', closeLetter);
+
+        // Crea cuori fluttuanti continui
+        if (CONFIG.floatingHearts.enabled) {
+            startContinuousHearts();
+        }
+    }
+
+    // Popola il contenuto della lettera
+    function populateLetter() {
+        const letterContent = document.getElementById('letterContent');
+        const letterSignature = document.getElementById('letterSignature');
+
+        // Aggiungi i paragrafi
+        CONFIG.text.body.forEach((paragraph) => {
+            const p = document.createElement('div');
+            p.className = 'letter-text fade-in-text';
+            p.textContent = paragraph;
+            letterContent.appendChild(p);
+        });
+
+        // Aggiungi la firma
+        letterSignature.classList.add('fade-in-text');
+        letterSignature.innerHTML = CONFIG.text.signature;
+    }
+
+    // Crea un singolo cuore
+    function createSingleHeart() {
+        const hearts = ['❤️', '💕', '💖', '💗', '💝'];
+
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+        const startX = Math.random() * window.innerWidth;
+        const startY = window.innerHeight + 20;
+
+        heart.style.left = startX + 'px';
+        heart.style.top = startY + 'px';
+
+        document.body.appendChild(heart);
+
+        // Animazione fluttuante con oscillazione
+        gsap.to(heart, {
+            y: -window.innerHeight - 100,
+            x: startX + (Math.random() - 0.5) * 250,
+            opacity: 0,
+            rotation: Math.random() * 360,
+            duration: CONFIG.floatingHearts.duration,
+            ease: 'sine.inOut',
+            onComplete: () => {
+                heart.remove();
+            },
+        });
+    }
+
+    // Avvia l'animazione continua dei cuori - VERSIONE FISSA
+    function startContinuousHearts() {
+        console.log('💕 Avvio cuori fluttuanti continui...');
+        heartsAnimationRunning = true;
+
+        // Crea subito il primo cuore
+        createSingleHeart();
+
+        // Continua a creare un cuore ogni 300ms per sempre
+        const heartCreationInterval = 300; // milliseccondi tra ogni cuore
+
+        setInterval(() => {
+            if (heartsAnimationRunning) {
+                createSingleHeart();
+            }
+        }, heartCreationInterval);
+    }
+
+    // Apri la busta
+    function openEnvelope() {
+        if (isEnvelopeOpen) return;
+        
+        console.log('📬 Apertura busta...');
+
+        isEnvelopeOpen = true;
+
+        const envelope = document.getElementById('envelope');
+        const heartSeal = document.getElementById('heartSeal');
+        const letter = document.getElementById('letter');
+        const letterOverlay = document.getElementById('letterOverlay');
+        const flapContainer = document.getElementById('flapContainer');
+        const envelopeFlap = document.getElementById('envelopeFlap');
+
+        // Disabilita click futuri sulla busta
+        envelope.style.pointerEvents = 'none';
+
+        // Mostra overlay
+        letterOverlay.classList.add('active');
+
+        // Animazione busta in base al tipo
+        switch (CONFIG.envelope.openType) {
+            case 'flip':
+                animateFlip(flapContainer, envelopeFlap);
+                break;
+            case 'slide':
+                animateSlide(flapContainer);
+                break;
+            case 'fade':
+                animateFade(flapContainer);
+                break;
+        }
+
+        // Nascondi sigillo
+        if (CONFIG.heartSeal.enabled) {
+            gsap.to(heartSeal, {
+                opacity: 0,
+                scale: 0,
+                duration: 0.6,
+                ease: 'back.in',
+            });
+        }
+
+        // Mostra lettera
+        setTimeout(() => {
+            showLetter(letter);
+        }, CONFIG.envelope.openDuration * 1000 * 0.5);
+    }
+
+    // Chiudi lettera
+    function closeLetter() {
+        if (!isEnvelopeOpen) return;
+
+        console.log('📄 Chiusura lettera...');
+
+        isEnvelopeOpen = false;
+
+        const letter = document.getElementById('letter');
+        const letterOverlay = document.getElementById('letterOverlay');
+        const envelope = document.getElementById('envelope');
+        const heartSeal = document.getElementById('heartSeal');
+        const flapContainer = document.getElementById('flapContainer');
+        const envelopeFlap = document.getElementById('envelopeFlap');
+
+        // Chiudi lettera con animazione
+        gsap.to(letter, {
+            opacity: 0,
+            scale: 0.3,
+            y: 100,
+            duration: 0.6,
+            ease: 'back.in',
+            onComplete: () => {
+                letter.classList.remove('visible');
+            },
+        });
+
+        // Nascondi overlay
+        gsap.to(letterOverlay, {
+            opacity: 0,
+            duration: 0.4,
+            onComplete: () => {
+                letterOverlay.classList.remove('active');
+            },
+        });
+
+        // Riporta la busta in posizione originale con animazione di chiusura
+        closeEnvelopeAnimation(flapContainer, envelopeFlap);
+
+        // Mostra sigillo di nuovo
+        if (CONFIG.heartSeal.enabled) {
+            gsap.to(heartSeal, {
+                opacity: 1,
+                scale: 1,
+                duration: 0.6,
+                ease: 'back.out',
+                delay: 0.3,
+            });
+        }
+
+        // Riabilita click sulla busta dopo la chiusura
+        setTimeout(() => {
+            envelope.style.pointerEvents = 'auto';
+        }, 800);
+    }
+
+    // Animazione apertura flip
+    function animateFlip(flapContainer, envelopeFlap) {
+        gsap.to(flapContainer, {
+            rotationX: 130,
+            transformOrigin: 'top center',
+            duration: CONFIG.envelope.openDuration,
+            ease: 'back.out',
+        });
+
+        gsap.to(envelopeFlap, {
+            opacity: 0.6,
+            duration: CONFIG.envelope.openDuration * 0.7,
+            ease: 'power2.out',
+        });
+    }
+
+    // Animazione chiusura flip
+    function closeFlipAnimation(flapContainer, envelopeFlap) {
+        gsap.to(flapContainer, {
+            rotationX: 0,
+            transformOrigin: 'top center',
+            duration: 0.8,
+            ease: 'back.inOut',
+        });
+
+        gsap.to(envelopeFlap, {
+            opacity: 1,
+            duration: 0.6,
+            ease: 'power2.out',
+        });
+    }
+
+    // Animazione apertura slide
+    function animateSlide(flapContainer) {
+        gsap.to(flapContainer, {
+            y: -220,
+            duration: CONFIG.envelope.openDuration,
+            ease: 'power2.inOut',
+        });
+    }
+
+    // Animazione chiusura slide
+    function closeSlideAnimation(flapContainer) {
+        gsap.to(flapContainer, {
+            y: 0,
+            duration: 0.8,
+            ease: 'power2.inOut',
+        });
+    }
+
+    // Animazione apertura fade
+    function animateFade(flapContainer) {
+        gsap.to(flapContainer, {
+            opacity: 0,
+            duration: CONFIG.envelope.openDuration,
+            ease: 'power2.inOut',
+        });
+    }
+
+    // Animazione chiusura fade
+    function closeFadeAnimation(flapContainer) {
+        gsap.to(flapContainer, {
+            opacity: 1,
+            duration: 0.8,
+            ease: 'power2.inOut',
+        });
+    }
+
+    // Gestisci chiusura busta con animazione inversa
+    function closeEnvelopeAnimation(flapContainer, envelopeFlap) {
+        switch (CONFIG.envelope.openType) {
+            case 'flip':
+                closeFlipAnimation(flapContainer, envelopeFlap);
+                break;
+            case 'slide':
+                closeSlideAnimation(flapContainer);
+                break;
+            case 'fade':
+                closeFadeAnimation(flapContainer);
+                break;
+        }
+    }
+
+    // Mostra la lettera
+    function showLetter(letter) {
+        console.log('📄 Apertura lettera...');
+
+        letter.classList.add('visible');
+
+        // Trasformazione lettera
+        gsap.fromTo(letter,
+            {
+                opacity: 0,
+                scale: 0.3,
+                y: 100,
+            },
+            {
+                opacity: 1,
+                scale: 1,
+                y: 0,
+                duration: CONFIG.letter.transformDuration,
+                ease: 'elastic.out(1, 0.5)',
+            }
+        );
+
+        // Anima il testo
+        animateLetterText();
+    }
+
+    // Anima il testo della lettera
+    function animateLetterText() {
+        const title = document.getElementById('letterTitle');
+        const divider = document.querySelector('.letter-divider');
+        const textElements = document.querySelectorAll('.fade-in-text');
+
+        // Titolo
+        gsap.fromTo(title,
+            { opacity: 0, y: -10 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                ease: 'power2.out',
+                delay: CONFIG.letter.textDelay,
+            }
+        );
+
+        // Divider
+        gsap.fromTo(divider,
+            { opacity: 0, scale: 0 },
+            {
+                opacity: 0.4,
+                scale: 1,
+                duration: 0.5,
+                ease: 'back.out',
+                delay: CONFIG.letter.textDelay + 0.1,
+            }
+        );
+
+        // Testi con stagger
+        textElements.forEach((el, index) => {
+            if (CONFIG.letter.textAppearance === 'fade') {
+                gsap.fromTo(el,
+                    { opacity: 0, y: 10 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: CONFIG.letter.textDuration,
+                        ease: 'power2.out',
+                        delay: CONFIG.letter.textDelay + 0.2 + (index * 0.2),
+                    }
+                );
+            } else if (CONFIG.letter.textAppearance === 'handwrite') {
+                // Effetto handwrite (reveal graduale)
+                gsap.fromTo(el,
+                    { opacity: 0, letterSpacing: '10px' },
+                    {
+                        opacity: 1,
+                        letterSpacing: '0px',
+                        duration: CONFIG.letter.textDuration,
+                        ease: 'power2.out',
+                        delay: CONFIG.letter.textDelay + 0.2 + (index * 0.25),
+                    }
+                );
+            }
+        });
+    }
+
+    // Avvia
+    window.addEventListener('load', init);
+</script>
+
+</body>
+</html>
